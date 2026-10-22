@@ -3,125 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="style.css" media="screen" />
-    <title>Controle de Vendas</title>
+    <meta name="theme-color" content="#146b5a">
+    <meta name="description" content="Controle de vendas do Pathfinder: acompanhe o caixa, as comandas abertas e os itens vendidos.">
+    <link rel="stylesheet" type="text/css" href="style.css" media="screen">
+    <title>Caixa de Vendas · Pathfinder</title>
 </head>
 <body>
-    <h2>Registro de Vendas - <a href="clientes.html" class="btn-anotar">Anotar</a></h2>
-    <div class="container" id="vendas-container"></div>
+    <header class="app-bar">
+        <a class="brand" href="index.html" aria-label="Pathfinder Vendas — início">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 20l8-4 8 4-8-17Z"></path>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>Pathfinder</strong>
+                <small>Controle de vendas</small>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="nav-link is-active" href="index.html" aria-current="page">Caixa</a>
+            <a class="nav-link" href="nova-venda.html">Nova venda</a>
+        </nav>
+    </header>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Quantidade</th>
-                <th>Valor Total (R$)</th>
-            </tr>
-        </thead>
-        <tbody id="tabela-vendas"></tbody>
-        <tfoot>
-            <tr>
-                <th colspan="2">Total Geral</th>
-                <th id="totalGeral">R$ 0</th>
-            </tr>
-        </tfoot>
-    </table>
-    
-    <!---<button id="btn-reset" onclick="resetarDados()">Resetar Dados</button> -->
-    <!-- Script externo -->
-    <script>
-        const itens = [
-    { nome: 'Pastel c/ caldo de cana', id: 'combo1', preco: 13 },
-    { nome: 'Pastel c/ sodinha', id: 'combo2', preco: 12 },
-    { nome: 'Pastel', id: 'pastel', preco: 10 },
-    { nome: 'Sodinha', id: 'refrigerante', preco: 3 },
-    { nome: 'Caldo de cana', id: 'suco', preco: 4 },
-    { nome: 'Açaí', id: 'acai', preco: 16 }
-];
+    <main class="page">
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">Resumo do evento</p>
+                <h1>Caixa de vendas</h1>
+                <p class="lead">Acompanhe o total arrecadado, as comandas em aberto e os itens vendidos.</p>
+            </div>
+            <a class="btn btn-primary" href="nova-venda.html">
+                <span aria-hidden="true">+</span> Lançar nova venda
+            </a>
+        </header>
 
-function carregarDados() {
-    let totalGeral = 0;
-    let container = document.getElementById("vendas-container");
-    let tabelaBody = document.getElementById("tabela-vendas");
-    let containerHTML = "";
-    let tabelaHTML = "";
+        <section class="stats" aria-label="Indicadores de venda">
+            <article class="stat stat-highlight">
+                <span class="stat-label">Total arrecadado</span>
+                <strong class="stat-value" id="stat-total">R$ 0,00</strong>
+            </article>
+            <article class="stat stat-accent">
+                <span class="stat-label">Em comandas</span>
+                <strong class="stat-value" id="stat-comandas-valor">R$ 0,00</strong>
+            </article>
+            <article class="stat">
+                <span class="stat-label">Comandas abertas</span>
+                <strong class="stat-value" id="stat-comandas-qtd">0</strong>
+            </article>
+            <article class="stat">
+                <span class="stat-label">Itens vendidos</span>
+                <strong class="stat-value" id="stat-itens">0</strong>
+            </article>
+        </section>
 
-    itens.forEach(item => {
-        let valor = parseInt(localStorage.getItem(item.id)) || 0;
-        totalGeral += valor * item.preco;
+        <section class="card" aria-labelledby="titulo-comandas">
+            <div class="card-head">
+                <div>
+                    <h2 id="titulo-comandas">Comandas abertas</h2>
+                    <p class="card-sub">Contas marcadas por cliente aguardando baixa.</p>
+                </div>
+                <a class="btn btn-ghost btn-sm" href="nova-venda.html">
+                    <span aria-hidden="true">+</span> Nova venda
+                </a>
+            </div>
+            <div id="comandas-lista"></div>
+        </section>
 
-        containerHTML += `
-            <div class="item">
-                <span>${item.nome}</span>
-                <span id="${item.id}">${valor}</span>
-                <div class="buttons">
-                    <button onclick="incrementar('${item.id}')">+</button>
-                    <button onclick="tirar('${item.id}')">-</button>
+        <section class="card" aria-labelledby="titulo-resumo">
+            <div class="card-head">
+                <div>
+                    <h2 id="titulo-resumo">Resumo por item</h2>
+                    <p class="card-sub">Itens já contabilizados no caixa.</p>
                 </div>
             </div>
-        `;
+            <div class="table-wrap">
+                <table class="table-itens">
+                    <thead>
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col"><span class="label-full">Quantidade</span><span class="label-short">Qtd.</span></th>
+                            <th scope="col">Valor total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-vendas"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="2">Total geral</th>
+                            <th id="totalGeral">R$ 0,00</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="card-foot">
+                <button type="button" class="btn btn-danger-ghost" id="btn-resetar">Resetar dados</button>
+            </div>
+        </section>
+    </main>
 
-        tabelaHTML += `
-            <tr>
-                <td>${item.nome}</td>
-                <td>${valor}</td>
-                <td>R$ ${(valor * item.preco).toFixed(2)}</td>
-            </tr>
-        `;
-    });
+    <footer class="app-footer">
+        <p>Pathfinder Sales Manager · dados salvos neste dispositivo</p>
+    </footer>
 
-    container.innerHTML = containerHTML;
-    tabelaBody.innerHTML = tabelaHTML;
-    document.getElementById("totalGeral").innerText = `R$ ${totalGeral.toFixed(2)}`;
-}
-
-function incrementar(item) {
-    let valor = parseInt(localStorage.getItem(item)) || 0;
-    valor++;
-    localStorage.setItem(item, valor);
-    carregarDados();
-}
-
-function tirar(item) {
-    let valor = parseInt(localStorage.getItem(item)) || 0;
-    if (valor > 0) {
-        valor--;
-        localStorage.setItem(item, valor);
-        carregarDados();
-    }
-}
-
-function carregarCompradores() {
-    // Verifica se os compradores já foram carregados
-    if (localStorage.getItem('compradoresCarregados')) {
-        return; // Sai da função se já foram carregados
-    }
-
-    // Limpa os valores dos itens antes de carregar os compradores
-    itens.forEach(item => {
-        localStorage.setItem(item.id, 0);
-    });
-
-    // Carrega os itens dos compradores
-    Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('comprador_')) {
-            const itensComprados = JSON.parse(localStorage.getItem(key));
-            Object.entries(itensComprados).forEach(([itemId, quantidade]) => {
-                const atual = parseInt(localStorage.getItem(itemId)) || 0;
-                localStorage.setItem(itemId, atual + quantidade);
-            });
-        }
-    });
-
-    // Marca que os compradores foram carregados
-    localStorage.setItem('compradoresCarregados', true);
-}
-
-
-window.onload = function () {
-    carregarDados();
-    carregarCompradores();
-};
+    <script src="constantes.js"></script>
+    <script src="utils.js"></script>
+    <script src="funcoes.js"></script>
+    <script src="funcoes-clientes.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initDashboard();
     </script>
 </body>
 </html>

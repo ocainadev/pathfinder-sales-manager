@@ -8,9 +8,13 @@ Designed for camps, fundraisers, social events, and club gatherings, the project
 
 ## Features
 
-- Register purchases by participant
+- Launch quick sales without a customer (posted straight to the cash total)
+- Open a tab (comanda) for a participant and add items over time
+- Add one-off items with a custom price (e.g., leftover massa), including to existing comandas
+- Register new customers on the fly
+- Review all open comandas from the dashboard
+- Open a comanda to edit items and settle it later
 - Track individual consumption
-- Manage snack and beverage sales
 - Calculate totals automatically
 - View overall revenue summaries
 - Store data locally using browser Local Storage
@@ -27,11 +31,13 @@ Designed for camps, fundraisers, social events, and club gatherings, the project
 
 The application maintains a list of available products and allows organizers to:
 
-1. Register participants.
-2. Record purchases for each participant.
-3. Track quantities consumed.
-4. Calculate individual totals.
-5. Monitor total sales during the event.
+1. Launch a sale from the **Nova venda** screen.
+2. Choose between a **quick sale** (no customer, added directly to the cash total) or a **comanda** (a customer tab).
+3. Register a new customer when needed and add the desired items.
+4. Use **Valor personalizado** to add an item with its own description, unit price, and quantity (for example, leftover massa).
+5. Finalize the sale. Quick sales go straight to the cash total; comanda sales stay in the customer's open tab.
+6. Open any comanda from the dashboard to adjust items or add custom-value items.
+7. Give a comanda its **baixa** (settle it), which adds its items to the cash total and closes the tab.
 
 All calculations are performed automatically and updated in real time.
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#146b5a">
+    <meta name="description" content="Consulte e edite os itens de uma comanda aberta e dê baixa somando ao caixa.">
+    <link rel="stylesheet" type="text/css" href="style.css" media="screen">
+    <title>Comanda · Pathfinder</title>
+</head>
+<body>
+    <header class="app-bar">
+        <a class="brand" href="index.html" aria-label="Pathfinder Vendas — início">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 20l8-4 8 4-8-17Z"></path>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>Pathfinder</strong>
+                <small>Controle de vendas</small>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="nav-link is-active" href="index.html" aria-current="page">Caixa</a>
+            <a class="nav-link" href="nova-venda.html">Nova venda</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">Comanda aberta</p>
+                <h1 id="comanda-titulo">Comanda</h1>
+                <p class="lead" id="comanda-meta">Carregando comanda…</p>
+            </div>
+            <a class="btn btn-ghost" href="index.html">
+                <span aria-hidden="true">←</span> Voltar ao caixa
+            </a>
+        </header>
+
+        <section id="comanda-conteudo" class="card" aria-labelledby="titulo-itens-comanda">
+            <div class="card-head">
+                <div>
+                    <h2 id="titulo-itens-comanda">Itens da comanda</h2>
+                    <p class="card-sub">As alterações são salvas automaticamente.</p>
+                </div>
+            </div>
+
+            <div class="product-grid" id="comanda-container"></div>
+
+            <div class="avulsos">
+                <div class="avulsos-head">
+                    <div>
+                        <h3>Valor personalizado</h3>
+                        <p class="card-sub">Para itens sem preço fixo, como a massa que sobrou.</p>
+                    </div>
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-novo-avulso">
+                        <span aria-hidden="true">+</span> Adicionar valor
+                    </button>
+                </div>
+                <div id="avulsos-lista"></div>
+            </div>
+
+            <div class="card-actions">
+                <div class="checkout-info">
+                    <span class="stat-label">Total da comanda</span>
+                    <strong class="checkout-total" id="carrinho-total">R$ 0,00</strong>
+                    <span class="checkout-meta"><span id="carrinho-itens">0</span> itens</span>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-baixa">Dar baixa na comanda</button>
+            </div>
+        </section>
+
+        <section id="comanda-inexistente" class="card" hidden>
+            <p class="empty-state">
+                Esta comanda não está mais aberta. Ela pode ter sido encerrada.<br>
+                <a href="nova-venda.html">Lançar nova venda</a> ou <a href="index.html">voltar ao caixa</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Pathfinder Sales Manager · dados salvos neste dispositivo</p>
+    </footer>
+
+    <script src="constantes.js"></script>
+    <script src="utils.js"></script>
+    <script src="funcoes.js"></script>
+    <script src="funcoes-clientes.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initComanda();
+    </script>
+</body>
+</html>

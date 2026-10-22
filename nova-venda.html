@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#146b5a">
+    <meta name="description" content="Lance uma venda rápida ou crie uma comanda para um cliente no controle de vendas do Pathfinder.">
+    <link rel="stylesheet" type="text/css" href="style.css" media="screen">
+    <title>Nova Venda · Pathfinder</title>
+</head>
+<body>
+    <header class="app-bar">
+        <a class="brand" href="index.html" aria-label="Pathfinder Vendas — início">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 4 20l8-4 8 4-8-17Z"></path>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>Pathfinder</strong>
+                <small>Controle de vendas</small>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="nav-link" href="index.html">Caixa</a>
+            <a class="nav-link is-active" href="nova-venda.html" aria-current="page">Nova venda</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">Ponto de venda</p>
+                <h1>Lançar nova venda</h1>
+                <p class="lead">Registre uma venda rápida ou marque os itens na comanda de um cliente.</p>
+            </div>
+            <a class="btn btn-ghost" href="index.html">
+                <span aria-hidden="true">←</span> Voltar ao caixa
+            </a>
+        </header>
+
+        <section class="card" aria-labelledby="titulo-modo">
+            <div class="card-head">
+                <div>
+                    <h2 id="titulo-modo">Como registrar?</h2>
+                    <p class="card-sub">Escolha o destino desta venda.</p>
+                </div>
+            </div>
+
+            <div class="segmented" role="radiogroup" aria-label="Tipo de venda">
+                <label class="segmented-option">
+                    <input type="radio" name="modo-venda" value="rapida" checked>
+                    <span class="segmented-title">Venda rápida</span>
+                    <span class="segmented-help">Sem cliente · entra direto no caixa</span>
+                </label>
+                <label class="segmented-option">
+                    <input type="radio" name="modo-venda" value="comanda">
+                    <span class="segmented-title">Comanda / cliente</span>
+                    <span class="segmented-help">Marca a conta para dar baixa depois</span>
+                </label>
+            </div>
+
+            <div id="bloco-comanda" class="comanda-picker" hidden>
+                <div class="field">
+                    <label class="field-label" for="comanda-select">Cliente / comanda</label>
+                    <div class="picker-row">
+                        <select id="comanda-select" class="select">
+                            <option value="">-- Selecione --</option>
+                        </select>
+                        <button type="button" class="btn btn-soft" id="btn-novo-cliente">
+                            <span aria-hidden="true">+</span> Novo cliente
+                        </button>
+                    </div>
+                </div>
+                <p class="hint" id="comanda-atual-info">Selecione ou cadastre o cliente desta venda.</p>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-itens-venda">
+            <div class="card-head">
+                <div>
+                    <h2 id="titulo-itens-venda">Itens da venda</h2>
+                    <p class="card-sub">Ajuste as quantidades deste pedido.</p>
+                </div>
+            </div>
+            <div class="product-grid" id="venda-container"></div>
+
+            <div class="avulsos">
+                <div class="avulsos-head">
+                    <div>
+                        <h3>Valor personalizado</h3>
+                        <p class="card-sub">Para itens sem preço fixo, como a massa que sobrou.</p>
+                    </div>
+                    <button type="button" class="btn btn-soft btn-sm" id="btn-novo-avulso">
+                        <span aria-hidden="true">+</span> Adicionar valor
+                    </button>
+                </div>
+                <div id="avulsos-lista"></div>
+            </div>
+        </section>
+
+        <section class="card checkout-card" aria-label="Resumo da venda">
+            <div class="checkout-info">
+                <span class="stat-label">Total da venda</span>
+                <strong class="checkout-total" id="carrinho-total">R$ 0,00</strong>
+                <span class="checkout-meta"><span id="carrinho-itens">0</span> itens</span>
+                <span class="checkout-meta" id="checkout-destino">A venda entra direto no caixa.</span>
+            </div>
+            <div class="checkout-actions">
+                <button type="button" class="btn btn-ghost" id="btn-limpar">Limpar</button>
+                <button type="button" class="btn btn-primary" id="btn-finalizar">Finalizar venda</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="dialog-cliente" class="modal" aria-labelledby="titulo-dialogo-cliente">
+        <form id="form-cliente" class="modal-card">
+            <h2 id="titulo-dialogo-cliente">Novo cliente</h2>
+            <p class="modal-sub">Digite o nome de quem vai ficar com a comanda.</p>
+            <label class="field" for="nome-cliente">
+                <span class="field-label">Nome</span>
+                <input id="nome-cliente" class="input" type="text" name="nome" placeholder="Ex.: Ana Souza" autocomplete="off" required>
+            </label>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" data-fechar-dialogo>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Adicionar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="app-footer">
+        <p>Pathfinder Sales Manager · dados salvos neste dispositivo</p>
+    </footer>
+
+    <script src="constantes.js"></script>
+    <script src="utils.js"></script>
+    <script src="funcoes.js"></script>
+    <script src="funcoes-clientes.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initNovaVenda();
+    </script>
+</body>
+</html>
